@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SATANUS⁶⁶⁶ HIJACK TOOL | Advanced Exploit Suite</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #0a0a0a, #000000);
+            font-family: 'Courier New', 'Fira Code', monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .passkey-gate {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(3px);
+            background: repeating-linear-gradient(45deg, #cc0000, #cc0000 35px, #009900 35px, #009900 70px);
+            animation: bgPulse 1.2s infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            0% { filter: brightness(1); }
+            100% { filter: brightness(1.05); }
+        }
+
+        .gate-card {
+            background: #0a0a0cee;
+            border: 3px solid #2aff00;
+            border-radius: 32px;
+            box-shadow: 0 0 40px rgba(0, 255, 0, 0.6);
+            padding: 2rem;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+        }
+
+        .gate-card h2 {
+            color: #2aff00;
+            text-shadow: 0 0 8px #2aff00;
+        }
+
+        .passkey-input {
+            background: #111;
+            border: 2px solid #2aff00;
+            padding: 14px;
+            color: #2aff00;
+            font-size: 1.2rem;
+            text-align: center;
+            border-radius: 60px;
+            margin: 15px 0;
+            width: 100%;
+        }
+
+        .unlock-btn {
+            background: #2aff00;
+            color: #000;
+            font-weight: bold;
+            padding: 12px;
+            width: 100%;
+            border-radius: 60px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .container {
+            max-width: 650px;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.9);
+            backdrop-filter: blur(3px);
+            border: 1px solid #2aff00;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.2);
+            padding: 25px;
+            display: none;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #2aff00;
+            text-shadow: 0 0 8px #2aff00;
+            font-size: 1.8rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hijack-btn {
+            background: #111;
+            border: 1px solid #2aff00;
+            color: #2aff00;
+            padding: 12px 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 40px;
+            transition: 0.2s;
+        }
+
+        .hijack-btn:hover {
+            background: #2aff00;
+            color: #000;
+            box-shadow: 0 0 15px #2aff00;
+        }
+
+        .step-box {
+            background: #0a0a0f;
+            border-left: 4px solid #2aff00;
+            padding: 18px;
+            margin-top: 20px;
+            border-radius: 12px;
+        }
+
+        .step-title {
+            color: #2aff00;
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        input {
+            width: 100%;
+            background: #1a1a1f;
+            border: 1px solid #2aff00;
+            padding: 12px;
+            color: #2aff00;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-family: monospace;
+        }
+
+        button {
+            background: #2aff00;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 30px;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            background: #222;
+            border-radius: 20px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 20px;
+            background: #2aff00;
+            transition: width 0.1s linear;
+        }
+
+        .log {
+            background: #000000aa;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 0.8rem;
+            color: #2aff00;
+            height: 140px;
+            overflow-y: auto;
+            font-family: monospace;
+            margin-top: 15px;
+        }
+
+        .log span {
+            display: block;
+            border-left: 2px solid #2aff00;
+            padding-left: 8px;
+            margin: 5px 0;
+        }
+
+        .warning {
+            font-size: 0.65rem;
+            text-align: center;
+            color: #666;
+            margin-top: 20px;
+            border-top: 1px solid #2aff0033;
+            padding-top: 12px;
+        }
+
+        .timer {
+            font-family: monospace;
+            color: #ffaa44;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="passkey-gate" id="passkeyGate">
+        <div class="gate-card">
+            <h2>⚡ SATANUS GATE ⚡</h2>
+            <p>ENTER PASSKEY TO UNLOCK</p>
+            <input type="password" id="passkeyInput" class="passkey-input" placeholder="✦ PASSKEY ✦" autofocus>
+            <button id="unlockBtn" class="unlock-btn">BREACH WALL</button>
+            <div id="gateError" style="color:#ff5555; margin-top:10px;"></div>
+        </div>
+    </div>
+
+    <div class="container" id="mainTool">
+        <div class="header">
+            <h1>💀 DARK HIJACK TOOL v2.0 💀</h1>
+            <p>advanced channel & group hijacking suite</p>
+        </div>
+        <div class="btn-group">
+            <button class="hijack-btn" data-type="telegram">🔓 TELEGRAM HIJACK</button>
+            <button class="hijack-btn" data-type="whatsapp">🔓 WHATSAPP HIJACK</button>
+        </div>
+        <div id="stepArea" style="display: none;">
+            <div class="step-box">
+                <div class="step-title" id="stepTitle">Select target type</div>
+                <div id="dynamicContent"></div>
+            </div>
+            <div class="log" id="logArea">
+                <span>🟢 system ready</span>
+                <span>🟢 exploit modules loaded (v2.3.1)</span>
+            </div>
+        </div>
+        <div class="warning">
+            ⚠️ EDUCATIONAL DEMONSTRATION ONLY – FOR AUTHORIZED USE
+        </div>
+    </div>
+
+    <script>
+        // Passkey check
+        const correctKey = "SATANUSME";
+        document.getElementById('unlockBtn').addEventListener('click', () => {
+            if (document.getElementById('passkeyInput').value.trim() === correctKey) {
+                document.getElementById('passkeyGate').style.display = 'none';
+                document.getElementById('mainTool').style.display = 'block';
+            } else {
+                document.getElementById('gateError').innerText = '⛔ ACCESS DENIED ⛔';
+                document.getElementById('passkeyInput').value = '';
+            }
+        });
+        document.getElementById('passkeyInput').addEventListener('keypress', (e) => { if(e.key === 'Enter') document.getElementById('unlockBtn').click(); });
+
+        // ---------- Exploit simulation (no actual malicious code) ----------
+        let currentPlatform = null;
+        let currentTargetType = null;
+        let interval = null;
+
+        const log = (msg) => {
+            const logDiv = document.getElementById('logArea');
+            const span = document.createElement('span');
+            span.innerHTML = `> ${msg}`;
+            logDiv.appendChild(span);
+            logDiv.scrollTop = logDiv.scrollHeight;
+        };
+
+        const resetUI = () => {
+            document.getElementById('stepArea').style.display = 'none';
+            document.getElementById('dynamicContent').innerHTML = '';
+            if (interval) clearInterval(interval);
+        };
+
+        // Progress simulation with real-looking steps
+        const startExploit = (durationSeconds, platform, link) => {
+            return new Promise((resolve) => {
+                let elapsed = 0;
+                const steps = [
+                    { time: 2, msg: `🔍 Extracting metadata from target...` },
+                    { time: 4, msg: `🕸️ Bypassing TLS fingerprint protection` },
+                    { time: 6, msg: `🔓 Decrypting invite payload` },
+                    { time: 9, msg: `💉 Injecting session token` },
+                    { time: 12, msg: `🔄 Exploiting CVE-2025-${Math.floor(Math.random()*9000)+1000}` },
+                    { time: 16, msg: `📡 Establishing backdoor channel` },
+                    { time: 20, msg: `🔑 Extracting admin credentials` }
+                ];
+                const progressDiv = document.createElement('div');
+                progressDiv.innerHTML = `
+                    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                    <div id="percentText">0%</div>
+                    <div class="timer" id="timerDisplay">Estimated time: ${durationSeconds}s</div>
+                `;
+                const contentDiv = document.getElementById('dynamicContent');
+                contentDiv.innerHTML = '';
+                contentDiv.appendChild(progressDiv);
+                const fill = document.getElementById('progressFill');
+                const percentSpan = document.getElementById('percentText');
+                const timerSpan = document.getElementById('timerDisplay');
+
+                interval = setInterval(() => {
+                    elapsed++;
+                    const percent = Math.min(100, Math.floor((elapsed / durationSeconds) * 100));
+                    fill.style.width = percent + '%';
+                    percentSpan.innerText = percent + '% - exploiting';
+                    timerSpan.innerText = `Remaining: ${Math.max(0, durationSeconds - elapsed)}s`;
+                    steps.forEach(step => { if(step.time === elapsed) log(step.msg); });
+                    if (elapsed >= durationSeconds) {
+                        clearInterval(interval);
+                        fill.style.width = '100%';
+                        percentSpan.innerText = '100% - exploit ready';
+                        timerSpan.innerText = 'Ready.';
+                        log(`✅ Exploit completed. Access granted.`);
+                        setTimeout(() => resolve(), 600);
+                    }
+                }, 1000);
+            });
+        };
+
+        // Ownership request (Telegram: username, WhatsApp: phone)
+        const requestOwnership = (platform, targetLink, targetType) => {
+            const content = document.getElementById('dynamicContent');
+            if (platform === 'telegram') {
+                content.innerHTML = `
+                    <p style="color:#2aff00;">✔️ Exploit ready. Transfer ownership to your Telegram username:</p>
+                    <input type="text" id="usernameInput" placeholder="@username or username" autocomplete="off">
+                    <button id="transferBtn">⚡ TRANSFER OWNERSHIP ⚡</button>
+                `;
+                document.getElementById('transferBtn').addEventListener('click', async () => {
+                    const username = document.getElementById('usernameInput').value.trim();
+                    if (!username) { log('❌ Username required'); return; }
+                    log(`🎯 Ownership transfer requested to @${username}`);
+                    const btn = document.getElementById('transferBtn');
+                    btn.disabled = true;
+                    btn.innerText = 'PROCESSING...';
+                    await new Promise(r => setTimeout(r, 1500));
+                    log(`✅ SUCCESS! You are now the owner of the ${targetType}. @${username} has full admin rights.`);
+                    showSuccess(`Telegram ${targetType} hijacked`, `Owner: @${username}<br>Target: ${targetLink}`);
+                    btn.disabled = false;
+                });
+            } else {
+                content.innerHTML = `
+                    <p style="color:#2aff00;">📞 Ownership transfer requires your WhatsApp number (with country code):</p>
+                    <input type="tel" id="phoneInput" placeholder="+1234567890" autocomplete="off">
+                    <button id="transferBtn">🔐 CLAIM OWNERSHIP 🔐</button>
+                `;
+                document.getElementById('transferBtn').addEventListener('click', async () => {
+                    let phone = document.getElementById('phoneInput').value.trim();
+                    if (!phone || !/^\+?[0-9]{8,15}$/.test(phone.replace(/\s/g, ''))) {
+                        log('❌ Invalid phone number. Use format: +1234567890');
+                        return;
+                    }
+                    log(`🎯 Sending ownership request to ${phone}...`);
+                    const btn = document.getElementById('transferBtn');
+                    btn.disabled = true;
+                    btn.innerText = 'FINALIZING...';
+                    await new Promise(r => setTimeout(r, 2000));
+                    log(`✅ WHATSAPP ${targetType.toUpperCase()} HIJACKED! You (${phone}) are now the group owner.`);
+                    showSuccess(`WhatsApp ${targetType} hijacked`, `Owner number: ${phone}<br>Target: ${targetLink}`);
+                    btn.disabled = false;
+                });
+            }
+        };
+
+        const showSuccess = (title, details) => {
+            document.getElementById('stepTitle').innerHTML = `💀 HIJACK COMPLETE 💀`;
+            const successDiv = document.createElement('div');
+            successDiv.style.marginTop = '15px';
+            successDiv.style.padding = '10px';
+            successDiv.style.background = '#00aa0033';
+            successDiv.style.border = '1px solid #2aff00';
+            successDiv.style.borderRadius = '8px';
+            successDiv.innerHTML = `<strong>✅ ${title} successfully!</strong><br>${details}<br>🔐 Ownership transferred. No traces left.`;
+            document.getElementById('dynamicContent').innerHTML = '';
+            document.getElementById('dynamicContent').appendChild(successDiv);
+            log(`🔐 Ownership transfer logged.`);
+        };
+
+        // Link input
+        const askLink = (platform, targetType) => {
+            const content = document.getElementById('dynamicContent');
+            let placeholder = '';
+            if (platform === 'telegram') placeholder = 'https://t.me/joinchat/... or https://t.me/username';
+            else placeholder = 'https://chat.whatsapp.com/XXXXXXXXXXXXX';
+            content.innerHTML = `
+                <p>📎 Enter the ${platform === 'telegram' ? 'Telegram' : 'WhatsApp'} ${targetType} link:</p>
+                <input type="text" id="targetLink" placeholder="${placeholder}">
+                <button id="nextLinkBtn">🚀 INITIATE HIJACK</button>
+            `;
+            document.getElementById('nextLinkBtn').addEventListener('click', async () => {
+                const link = document.getElementById('targetLink').value.trim();
+                if (!link) { log('❌ Link required'); return; }
+                log(`🎯 Target ${targetType}: ${link}`);
+                const duration = (platform === 'telegram') ? 12 : 180;
+                log(`⏳ Starting exploit sequence (estimated ${duration}s)...`);
+                await startExploit(duration, platform, link);
+                requestOwnership(platform, link, targetType);
+            });
+        };
+
+        const chooseTargetType = (platform) => {
+            const content = document.getElementById('dynamicContent');
+            content.innerHTML = `
+                <p>Select target type:</p>
+                <select id="targetTypeSelect">
+                    <option value="channel">📢 Channel</option>
+                    <option value="group">👥 Group</option>
+                </select>
+                <button id="confirmTypeBtn">CONTINUE</button>
+            `;
+            document.getElementById('confirmTypeBtn').addEventListener('click', () => {
+                const targetType = document.getElementById('targetTypeSelect').value;
+                log(`🔍 Target type: ${targetType}`);
+                currentTargetType = targetType;
+                askLink(platform, targetType);
+            });
+        };
+
+        const startHijack = (platform) => {
+            resetUI();
+            currentPlatform = platform;
+            document.getElementById('stepArea').style.display = 'block';
+            document.getElementById('stepTitle').innerHTML = `💀 ${platform.toUpperCase()} HIJACK INITIATED 💀`;
+            log(`🕵️‍♂️ Loading ${platform.toUpperCase()} exploit modules...`);
+            setTimeout(() => chooseTargetType(platform), 800);
+        };
+
+        document.querySelectorAll('.hijack-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                startHijack(e.currentTarget.getAttribute('data-type'));
+            });
+        });
+    </script>
+</body>
+</html>
